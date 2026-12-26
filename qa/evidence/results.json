@@ -1,0 +1,232 @@
+{
+  "non_gpu": {
+    "recorded_at": "2026-12-26T12:46:24.010110+03:00",
+    "seconds": 48.307,
+    "passed": 48,
+    "failed": 0,
+    "skipped": 0,
+    "tests": [
+      {
+        "name": "test_api.test_auth_and_devices",
+        "seconds": 1.299
+      },
+      {
+        "name": "test_api.test_json_content_type",
+        "seconds": 0.014
+      },
+      {
+        "name": "test_api.test_capability_and_origin_boundaries",
+        "seconds": 0.028
+      },
+      {
+        "name": "test_api.test_projects_keep_app_data_outside_workspaces",
+        "seconds": 0.028
+      },
+      {
+        "name": "test_api.test_tls_and_live_events",
+        "seconds": 1.448
+      },
+      {
+        "name": "test_api.test_state_metrics_and_settings",
+        "seconds": 0.025
+      },
+      {
+        "name": "test_api.test_project_and_chat_lifecycle",
+        "seconds": 0.047
+      },
+      {
+        "name": "test_api.test_reopen_recovers_archived_notes_and_backups",
+        "seconds": 0.065
+      },
+      {
+        "name": "test_api.test_files_and_diff",
+        "seconds": 0.351
+      },
+      {
+        "name": "test_api.test_memory_crud",
+        "seconds": 0.067
+      },
+      {
+        "name": "test_api.test_backup_rotation_restore",
+        "seconds": 0.352
+      },
+      {
+        "name": "test_api.test_extension_registry",
+        "seconds": 0.045
+      },
+      {
+        "name": "test_api.test_schedule_crud",
+        "seconds": 0.078
+      },
+      {
+        "name": "test_api.test_persistence_after_restart",
+        "seconds": 2.555
+      },
+      {
+        "name": "test_computer.test_environment",
+        "seconds": 0.001
+      },
+      {
+        "name": "test_computer.test_child_approval_and_cancellation",
+        "seconds": 0.088
+      },
+      {
+        "name": "test_computer.test_terminal_immediate_stop",
+        "seconds": 0.043
+      },
+      {
+        "name": "test_computer.test_terminal_approval_output_and_rollback",
+        "seconds": 0.429
+      },
+      {
+        "name": "test_models.test_profile_and_node_validation",
+        "seconds": 0.023
+      },
+      {
+        "name": "test_models.test_model_scan_and_profile_crud",
+        "seconds": 0.034
+      },
+      {
+        "name": "test_schedule.test_schedule_exists_once",
+        "seconds": 0.13
+      },
+      {
+        "name": "test_schedule.test_repeat_on_change_and_periodic_backup",
+        "seconds": 0.08
+      },
+      {
+        "name": "test_team.test_pause_resume_and_inbox",
+        "seconds": 0.206
+      },
+      {
+        "name": "test_team.test_hierarchy_limits_and_messages",
+        "seconds": 0.327
+      },
+      {
+        "name": "test_team.test_memory_is_scoped_and_disable_blocks_recall_and_tools",
+        "seconds": 0.068
+      },
+      {
+        "name": "test_team.test_agent_message_delivery_and_tool_permissions",
+        "seconds": 0.072
+      },
+      {
+        "name": "test_team.test_paused_ultra_resumes_read_only_after_mode_change[chat]",
+        "seconds": 0.122
+      },
+      {
+        "name": "test_team.test_paused_ultra_resumes_read_only_after_mode_change[plan]",
+        "seconds": 0.125
+      },
+      {
+        "name": "test_tools.test_restricted_terminal",
+        "seconds": 1.062
+      },
+      {
+        "name": "test_tools.test_full_terminal_stdin_and_exit",
+        "seconds": 0.522
+      },
+      {
+        "name": "test_tools.test_terminal_stop",
+        "seconds": 4.551
+      },
+      {
+        "name": "test_tools.test_restricted_desktop",
+        "seconds": 0.054
+      },
+      {
+        "name": "test_tools.test_desktop_uia",
+        "seconds": 1.19
+      },
+      {
+        "name": "test_tools.test_literal_typing",
+        "seconds": 1.834
+      },
+      {
+        "name": "test_ui.test_login_and_workspace[desktop]",
+        "seconds": 11.481
+      },
+      {
+        "name": "test_ui.test_login_and_workspace[phone]",
+        "seconds": 10.228
+      },
+      {
+        "name": "test_ui.test_link_login[desktop]",
+        "seconds": 3.374
+      },
+      {
+        "name": "test_ui.test_link_login[phone]",
+        "seconds": 2.099
+      },
+      {
+        "name": "test_unit.test_store_recovery",
+        "seconds": 0.076
+      },
+      {
+        "name": "test_unit.test_store_key_and_device_privacy",
+        "seconds": 0.045
+      },
+      {
+        "name": "test_unit.test_settings_reject_invalid_types_as_unit",
+        "seconds": 0.043
+      },
+      {
+        "name": "test_unit.test_model_profile_identity",
+        "seconds": 0.001
+      },
+      {
+        "name": "test_unit.test_gguf_reject_missing_or_invalid",
+        "seconds": 0.007
+      },
+      {
+        "name": "test_unit.test_review_requires_evidence_and_resolved_test_results",
+        "seconds": 0.001
+      },
+      {
+        "name": "test_workspace.test_branch_parallel_and_separate_index",
+        "seconds": 1.809
+      },
+      {
+        "name": "test_workspace.test_branch_conflict_preserves_user_and_agent",
+        "seconds": 0.85
+      },
+      {
+        "name": "test_workspace.test_files_and_schedule_conditions",
+        "seconds": 0.417
+      },
+      {
+        "name": "test_workspace.test_checkpoint_rotation_bytes_and_extra_files",
+        "seconds": 0.097
+      }
+    ]
+  },
+  "model": {
+    "recorded_at": "2026-12-26T07:51:12.687917+03:00",
+    "seconds": 27.838,
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "tests": [
+      {
+        "name": "test_models.test_real_opencode_answer_and_followup",
+        "seconds": 8.599
+      },
+      {
+        "name": "test_models.test_real_child_shell_permission",
+        "seconds": 4.307
+      },
+      {
+        "name": "test_models.test_real_external_read",
+        "seconds": 2.915
+      },
+      {
+        "name": "test_models.test_real_mcp_memory",
+        "seconds": 2.875
+      },
+      {
+        "name": "test_models.test_real_stream_pause_resume",
+        "seconds": 9.119
+      }
+    ]
+  }
+}

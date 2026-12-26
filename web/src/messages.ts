@@ -1,0 +1,43 @@
+// Translate only known system messages. Agent output, identifiers and tool logs stay unchanged.
+const messages:Record<string,string>={
+  'Invalid access key':'Неверный ключ доступа.',
+  'Wait a minute':'Слишком много попыток. Повторите через минуту.',
+  'Sign in':'Войдите снова.',
+  'Path required':'Укажите путь.',
+  'Enter an absolute path':'Укажите полный путь к папке.',
+  'Keep app data outside projects':'Выберите папку за пределами каталога данных SwarmDesk.',
+  'Folder not found':'Папка не найдена. Проверьте путь или разрешите создание папки.',
+  'Create a replacement key first':'Сначала создайте другой ключ.',
+  'Invalid approval':'Запрос уже обработан или отменён.',
+  'Unknown job':'Сеанс терминала завершён.',
+  'Not running':'Команда уже завершена.',
+  'Agent is busy':'Агент выполняет задачу.',
+  'No paused agents':'Нет приостановленных агентов.',
+  'Delegation depth reached':'Достигнута максимальная глубина вложения агентов.',
+  'Child limit reached':'Достигнут лимит подчинённых агентов.',
+  'Pause the active run before changing mode or permissions':'Приостановите задачу, чтобы изменить режим или доступ.',
+  'Enter a task':'Опишите задачу.',
+  'Empty prompt':'Введите сообщение.',
+  'Empty memory':'Введите текст записи.',
+  'Invalid schedule':'Проверьте параметры расписания.',
+  'Invalid extension':'Проверьте имя, тип и путь расширения.',
+  'Select a Python script':'Выберите файл Python с расширением .py.',
+  'Select SKILL.md':'Укажите файл SKILL.md или папку с ним.',
+  'Select a single OpenCode 2 MCP server JSON':'Укажите конфигурацию одного MCP-сервера OpenCode 2 в формате JSON.',
+  'RAM reserve 4 GiB. Free memory and resume.':'Требуется резерв 4 ГиБ оперативной памяти. Освободите память и продолжите задачу.',
+  'Import a GGUF and create a profile':'Добавьте файл GGUF, создайте профиль модели и продолжите задачу.',
+  'No progress over repeated reviews. Inspect the report and resume with clarification.':'Повторные проверки не выявили прогресса. Изучите отчёт и уточните задачу.',
+  'Memory disabled or empty':'Память отключена или запись пуста.',
+  'Missing message':'Введите сообщение.',
+  'Enable Ultra for auto delegation':'Для автоматического делегирования включите Ultra.',
+  'Choose another agent':'Выберите другого агента.',
+  'Cyclic dependency':'Задачи зависят друг от друга по кругу.',
+  'Not allowed':'Действие недоступно в текущем режиме.',
+  'Command required':'Введите команду.',
+  'Rejected':'Отклонено',
+  'Denied':'Отказано',
+  'Failed to fetch':'Не удалось связаться с сервером.'
+}
+export function systemMessage(text:string){
+  return document.documentElement.lang==='ru'?messages[text]||text:text
+}

@@ -1,0 +1,386 @@
+{
+  "qa": {
+    "date": "2026-12-26T17:59:37.807997+03:00",
+    "seconds": 73.892,
+    "passed": 58,
+    "failed": 0,
+    "skipped": 0,
+    "tests": [
+      {
+        "name": "qa.test_api.test_auth_and_devices",
+        "seconds": 1.301
+      },
+      {
+        "name": "qa.test_api.test_json_content_type",
+        "seconds": 0.01
+      },
+      {
+        "name": "qa.test_api.test_capability_and_origin_boundaries",
+        "seconds": 0.024
+      },
+      {
+        "name": "qa.test_api.test_projects_keep_app_data_outside_workspaces",
+        "seconds": 0.014
+      },
+      {
+        "name": "qa.test_api.test_tls_and_live_events",
+        "seconds": 1.483
+      },
+      {
+        "name": "qa.test_api.test_state_metrics_and_settings",
+        "seconds": 0.019
+      },
+      {
+        "name": "qa.test_api.test_project_and_chat_lifecycle",
+        "seconds": 0.041
+      },
+      {
+        "name": "qa.test_api.test_reopen_recovers_archived_notes_and_backups",
+        "seconds": 0.058
+      },
+      {
+        "name": "qa.test_api.test_files_and_diff",
+        "seconds": 0.347
+      },
+      {
+        "name": "qa.test_api.test_memory_crud",
+        "seconds": 0.053
+      },
+      {
+        "name": "qa.test_api.test_backup_rotation_restore",
+        "seconds": 0.356
+      },
+      {
+        "name": "qa.test_api.test_extension_registry",
+        "seconds": 0.039
+      },
+      {
+        "name": "qa.test_api.test_schedule_crud",
+        "seconds": 0.07
+      },
+      {
+        "name": "qa.test_api.test_persistence_after_restart",
+        "seconds": 2.492
+      },
+      {
+        "name": "qa.test_computer.test_environment",
+        "seconds": 0.001
+      },
+      {
+        "name": "qa.test_computer.test_child_approval_and_cancellation",
+        "seconds": 0.056
+      },
+      {
+        "name": "qa.test_computer.test_terminal_immediate_stop",
+        "seconds": 0.036
+      },
+      {
+        "name": "qa.test_computer.test_terminal_approval_output_and_rollback",
+        "seconds": 0.415
+      },
+      {
+        "name": "qa.test_coordination.test_peer_message_does_not_restart_paused_agent[help]",
+        "seconds": 0.259
+      },
+      {
+        "name": "qa.test_coordination.test_peer_message_does_not_restart_paused_agent[transfer]",
+        "seconds": 0.18
+      },
+      {
+        "name": "qa.test_coordination.test_root_completion_does_not_hide_child_approval",
+        "seconds": 0.126
+      },
+      {
+        "name": "qa.test_coordination.test_immediate_pause_before_first_worker_tick",
+        "seconds": 0.069
+      },
+      {
+        "name": "qa.test_coordination.test_schedule_waiting_for_permission_does_not_overlap",
+        "seconds": 0.187
+      },
+      {
+        "name": "qa.test_models.test_profile_and_node_validation",
+        "seconds": 0.02
+      },
+      {
+        "name": "qa.test_models.test_model_scan_and_profile_crud",
+        "seconds": 0.027
+      },
+      {
+        "name": "qa.test_models.test_real_opencode_answer_and_followup",
+        "seconds": 5.746
+      },
+      {
+        "name": "qa.test_models.test_real_child_shell_permission",
+        "seconds": 4.309
+      },
+      {
+        "name": "qa.test_models.test_real_external_read",
+        "seconds": 2.903
+      },
+      {
+        "name": "qa.test_models.test_real_mcp_memory",
+        "seconds": 2.473
+      },
+      {
+        "name": "qa.test_models.test_real_stream_pause_resume",
+        "seconds": 9.161
+      },
+      {
+        "name": "qa.test_schedule.test_schedule_exists_once",
+        "seconds": 0.065
+      },
+      {
+        "name": "qa.test_schedule.test_repeat_on_change_and_periodic_backup",
+        "seconds": 0.082
+      },
+      {
+        "name": "qa.test_team.test_pause_resume_and_inbox",
+        "seconds": 0.198
+      },
+      {
+        "name": "qa.test_team.test_hierarchy_limits_and_messages",
+        "seconds": 0.371
+      },
+      {
+        "name": "qa.test_team.test_memory_is_scoped_and_disable_blocks_recall_and_tools",
+        "seconds": 0.072
+      },
+      {
+        "name": "qa.test_team.test_agent_message_delivery_and_tool_permissions",
+        "seconds": 0.068
+      },
+      {
+        "name": "qa.test_team.test_paused_ultra_resumes_read_only_after_mode_change[chat]",
+        "seconds": 0.125
+      },
+      {
+        "name": "qa.test_team.test_paused_ultra_resumes_read_only_after_mode_change[plan]",
+        "seconds": 0.127
+      },
+      {
+        "name": "qa.test_tools.test_restricted_terminal",
+        "seconds": 0.889
+      },
+      {
+        "name": "qa.test_tools.test_full_terminal_stdin_and_exit",
+        "seconds": 0.498
+      },
+      {
+        "name": "qa.test_tools.test_terminal_stop",
+        "seconds": 4.571
+      },
+      {
+        "name": "qa.test_tools.test_restricted_desktop",
+        "seconds": 0.045
+      },
+      {
+        "name": "qa.test_tools.test_desktop_uia",
+        "seconds": 1.096
+      },
+      {
+        "name": "qa.test_tools.test_literal_typing",
+        "seconds": 1.836
+      },
+      {
+        "name": "qa.test_ui.test_login_and_workspace[desktop]",
+        "seconds": 11.131
+      },
+      {
+        "name": "qa.test_ui.test_login_and_workspace[phone]",
+        "seconds": 10.216
+      },
+      {
+        "name": "qa.test_ui.test_link_login[desktop]",
+        "seconds": 4.034
+      },
+      {
+        "name": "qa.test_ui.test_link_login[phone]",
+        "seconds": 2.086
+      },
+      {
+        "name": "qa.test_unit.test_store_recovery",
+        "seconds": 0.092
+      },
+      {
+        "name": "qa.test_unit.test_store_key_and_device_privacy",
+        "seconds": 0.04
+      },
+      {
+        "name": "qa.test_unit.test_settings_reject_invalid_types_as_unit",
+        "seconds": 0.026
+      },
+      {
+        "name": "qa.test_unit.test_model_profile_identity",
+        "seconds": 0.001
+      },
+      {
+        "name": "qa.test_unit.test_gguf_reject_missing_or_invalid",
+        "seconds": 0.007
+      },
+      {
+        "name": "qa.test_unit.test_review_requires_evidence_and_resolved_test_results",
+        "seconds": 0.001
+      },
+      {
+        "name": "qa.test_workspace.test_branch_parallel_and_separate_index",
+        "seconds": 1.678
+      },
+      {
+        "name": "qa.test_workspace.test_branch_conflict_preserves_user_and_agent",
+        "seconds": 0.835
+      },
+      {
+        "name": "qa.test_workspace.test_files_and_schedule_conditions",
+        "seconds": 0.427
+      },
+      {
+        "name": "qa.test_workspace.test_checkpoint_rotation_bytes_and_extra_files",
+        "seconds": 0.494
+      }
+    ]
+  },
+  "tests": {
+    "date": "2026-12-26T18:00:52.638192+03:00",
+    "seconds": 92.831,
+    "passed": 28,
+    "failed": 0,
+    "skipped": 0,
+    "tests": [
+      {
+        "name": "tests.test_acceptance.test_review_gate[VERDICT: PASS-tools0-0-True]",
+        "seconds": 0.001
+      },
+      {
+        "name": "tests.test_acceptance.test_review_gate[**VERDICT: PASS**-tools1-0-True]",
+        "seconds": 0.0
+      },
+      {
+        "name": "tests.test_acceptance.test_review_gate[VERDICT: PASS-tools2-1-False]",
+        "seconds": 0.0
+      },
+      {
+        "name": "tests.test_acceptance.test_review_gate[VERDICT: FAIL\\nVERDICT: PASS-tools3-0-False]",
+        "seconds": 0.0
+      },
+      {
+        "name": "tests.test_acceptance.test_review_gate[Do not assume VERDICT: PASS-tools4-0-False]",
+        "seconds": 0.0
+      },
+      {
+        "name": "tests.test_acceptance.test_review_gate[VERDICT: PASS-tools5-None-False]",
+        "seconds": 0.0
+      },
+      {
+        "name": "tests.test_acceptance.test_review_gate[VERDICT: PASS-tools6-None-False]",
+        "seconds": 0.001
+      },
+      {
+        "name": "tests.test_acceptance.test_nested_delegation",
+        "seconds": 9.709
+      },
+      {
+        "name": "tests.test_acceptance.test_ultra_real_git_and_review",
+        "seconds": 28.324
+      },
+      {
+        "name": "tests.test_acceptance.test_background_schedule_restart",
+        "seconds": 13.177
+      },
+      {
+        "name": "tests.test_acceptance.test_project_guide",
+        "seconds": 4.537
+      },
+      {
+        "name": "tests.test_discovery.test_discovery_ipv4",
+        "seconds": 4.059
+      },
+      {
+        "name": "tests.test_extensions.test_opencode_registry_policy",
+        "seconds": 5.339
+      },
+      {
+        "name": "tests.test_inference.test_metadata_and_invalid_input",
+        "seconds": 0.005
+      },
+      {
+        "name": "tests.test_inference.test_pool_identity_and_hosts",
+        "seconds": 0.001
+      },
+      {
+        "name": "tests.test_inference.test_moe_cache_placement_does_not_change_precision",
+        "seconds": 0.0
+      },
+      {
+        "name": "tests.test_inference.test_cache_allocation_from_log",
+        "seconds": 0.008
+      },
+      {
+        "name": "tests.test_inference.test_api",
+        "seconds": 0.032
+      },
+      {
+        "name": "tests.test_inference.test_rpc_and_recovery",
+        "seconds": 8.234
+      },
+      {
+        "name": "tests.test_inference.test_profile_sharing_and_remote_worker",
+        "seconds": 4.788
+      },
+      {
+        "name": "tests.test_inference.test_hf_public_download",
+        "seconds": 1.568
+      },
+      {
+        "name": "tests.test_resources.test_below_reserve_will_not_queue",
+        "seconds": 0.04
+      },
+      {
+        "name": "tests.test_resources.test_budget_rejection_and_idle_release",
+        "seconds": 9.728
+      },
+      {
+        "name": "tests.test_service.test_phone_chain",
+        "seconds": 0.032
+      },
+      {
+        "name": "tests.test_service.test_singleton_stop_and_key",
+        "seconds": 2.777
+      },
+      {
+        "name": "tests.test_tool_progress.test_duplicate_events_and_real_repetition",
+        "seconds": 0.069
+      },
+      {
+        "name": "tests.test_tool_progress.test_review_followup_cannot_run_more_commands[full]",
+        "seconds": 0.0
+      },
+      {
+        "name": "tests.test_tool_progress.test_review_followup_cannot_run_more_commands[restricted]",
+        "seconds": 0.0
+      }
+    ]
+  },
+  "separate_runs": {
+    "ssh_loopback": {
+      "device": "RPC0",
+      "independent_answer": "12",
+      "exit_code": 0
+    },
+    "background": {
+      "seconds_disconnected": 183.9,
+      "roundtrips": 345,
+      "scheduled_checks": 7,
+      "llama_servers": 1
+    },
+    "clean_install_cpu": {
+      "pytest": "qa/test_api.py",
+      "passed": 14
+    },
+    "clean_install_cuda": {
+      "import": "ok",
+      "web": "ok",
+      "hashes": "verified"
+    }
+  }
+}
