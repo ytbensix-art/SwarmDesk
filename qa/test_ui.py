@@ -154,9 +154,16 @@ def test_login_and_workspace(browser_case):
         permissions.select_option("full")
         eventually(lambda: api.get("chats", updated["id"])["access"] == "full")
         expect(permissions).to_have_value("full")
+        permissions.select_option("auto")
+        eventually(lambda: api.get("chats", updated["id"])["access"] == "auto")
+        expect(permissions).to_have_value("auto")
+        query = api.act("terminal", chat_id=updated["id"], command="pwd")
+        assert query["code"] == 0 and not query["pending"]
         permissions.select_option("restricted")
         eventually(lambda: api.get("chats", updated["id"])["access"] == "restricted")
         expect(permissions).to_have_value("restricted")
+        permissions.select_option("auto")
+        eventually(lambda: api.get("chats", updated["id"])["access"] == "auto")
         terminal = api.act("terminal", chat_id=updated["id"], command="echo QA")
         assert terminal["pending"]
         deny = page.get_by_role("button", name="Deny", exact=True)
@@ -202,6 +209,9 @@ def test_login_and_workspace(browser_case):
                 expect(pane).to_contain_text("Hello, SwarmDesk")
                 check_view("file-open")
             if panel == "terminal":
+                pane.get_by_label("Command", exact=True).fill("pwd")
+                pane.get_by_role("button", name="Run", exact=True).click()
+                expect(pane.locator("pre.terminal")).to_contain_text(query["text"])
                 pane.get_by_label("Command", exact=True).fill("echo QA-OK")
                 pane.get_by_role("button", name="Run", exact=True).click()
                 pane.get_by_role("button", name="Allow", exact=True).click()

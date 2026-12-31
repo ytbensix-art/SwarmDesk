@@ -4,6 +4,7 @@ import asyncio
 import codecs
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -36,6 +37,51 @@ def environment():
         PYTHONUTF8="1",
         PYTHONIOENCODING="utf-8",
     )
+
+
+def inspect_project(root, command):
+    """Interpret a closed set of queries directly, never as shell input."""
+    if not isinstance(command, str) or not re.fullmatch(
+        r"(?:pwd|Get-Location|(?:ls|dir|Get-ChildItem)(?: (?:[.]|src|docs|tests|web))?)", command
+    ):
+        return None
+    root = Path(root)
+    if not root.is_absolute() or str(root).startswith(("//", "\\\\")):
+        return None
+    try:
+        if root.resolve(strict=True) != root or not root.is_dir():
+            return None
+        if os.name == "nt":
+            import ctypes
+
+            if ctypes.windll.kernel32.GetDriveTypeW(root.anchor) != 3:
+                return None
+        if command in ("pwd", "Get-Location"):
+            return str(root)
+        folder = root / (command.partition(" ")[2] or ".")
+        if folder.is_symlink() or getattr(folder, "is_junction", lambda: False)():
+            return None
+        if folder.resolve(strict=True) != folder or not folder.is_dir():
+            return None
+        if folder != root and folder.is_mount():
+            return None
+        names = []
+        with os.scandir(folder) as entries:
+            for entry in entries:
+                name = entry.name
+                if name.startswith(".") or re.search(
+                    r"secret|password|credential|token|private|auth|key|[.](pem|pfx|p12|env|kdbx)$",
+                    name,
+                    re.I,
+                ):
+                    continue
+                names.append(name.encode("utf-8", "replace").decode("utf-8"))
+                if len(names) == 2000:
+                    names.append("…")
+                    break
+        return "\n".join(sorted(names))
+    except (OSError, RuntimeError):
+        return None
 
 
 class Computer:
@@ -95,7 +141,21 @@ class Computer:
     async def terminal(self, c, command):
         require(isinstance(command, str) and command.strip(), "Command required")
         i = ident()
-        pending = c["access"] == "restricted"
+        root = self.db.path(c)
+        if c["access"] == "auto":
+            output = inspect_project(root, command)
+            if output is not None:
+                self.db.put(
+                    "desktop",
+                    action="terminal",
+                    chat_id=c["id"],
+                    detail=command,
+                    output=output[-4096:],
+                    image="",
+                )
+                job = self.jobs[i] = dict(id=i, status="done", pending=False, code=0, text=output)
+                return dict(job)
+        pending = c["access"] != "full"
         job = self.jobs[i] = dict(
             id=i, text="", status="waiting" if pending else "queued", code=None, pending=pending
         )
@@ -103,7 +163,7 @@ class Computer:
         async def worker():
             p = None
             try:
-                if pending and not await self.ask(c, None, "terminal", command):
+                if pending and not await self.ask(c, None, "terminal", f"{root}\n{command}"):
                     job.update(status="denied", code=-1)
                     return
                 job.update(status="running", pending=False)
@@ -124,7 +184,7 @@ class Computer:
                 )
                 p = await asyncio.create_subprocess_exec(
                     *shell,
-                    cwd=self.db.path(c),
+                    cwd=root,
                     env=environment(),
                     stdin=-1,
                     stdout=-1,
@@ -186,7 +246,7 @@ class Computer:
         async def run():
             output, image = "", ""
             try:
-                if c["access"] == "restricted" and not await self.ask(c, a, action, detail):
+                if c["access"] != "full" and not await self.ask(c, a, action, detail):
                     output = "Rejected"
                     return {"output": output}
                 async with self.lock:

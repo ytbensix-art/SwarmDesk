@@ -23,7 +23,7 @@ class RepeatedTool(RuntimeError):
 
 
 def rules(access, mode):
-    restricted = access == "restricted"
+    restricted = access != "full"
     permissions = {
         "*": "ask" if restricted else "allow",
         "read": "allow",
@@ -53,6 +53,10 @@ def rules(access, mode):
             permissions["external_directory"] = "ask" if restricted else "allow"
             if mode == "review":
                 permissions["shell"] = "ask" if restricted else "allow"
+    if access == "auto":
+        for name in ("edit", "read", "glob", "grep", "list", "skill", "webfetch", "websearch"):
+            if permissions.get(name) == "allow":
+                permissions[name] = "ask"
     return [dict(action=k, resource="*", effect=v) for k, v in permissions.items()]
 
 
@@ -145,7 +149,11 @@ class Turn:
                 type="local",
                 codemode=False,
                 command=[sys.executable, "-I", str(Path(__file__).with_name("bridge.py"))],
-                environment={"DESK_PORT": str(port), "DESK_BRIDGE": self.key},
+                environment={
+                    "DESK_PORT": str(port),
+                    "DESK_BRIDGE": self.key,
+                    "DESK_ACCESS": self.c["access"],
+                },
                 timeout={"execution": 86400000},
             )
         skills = []
@@ -346,7 +354,12 @@ class Turn:
                 raise RuntimeError("OpenCode exited")
             for r in await self.request("GET", route + "/permission"):
                 detail = json.dumps(
-                    {"resources": r["resources"], "metadata": r.get("metadata", {})}, ensure_ascii=False
+                    {
+                        "cwd": str(self.path),
+                        "resources": r["resources"],
+                        "metadata": r.get("metadata", {}),
+                    },
+                    ensure_ascii=False,
                 )
                 ok = await self.team.pc.ask(self.c, a, r["action"], detail)
                 if not ok:

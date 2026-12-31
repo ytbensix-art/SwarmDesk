@@ -11,7 +11,7 @@ import time
 
 import psutil
 
-from .computer import environment, kill_tree
+from .computer import environment, inspect_project, kill_tree
 from .storage import now, require
 from .workspace import HIDDEN, Branch
 
@@ -318,10 +318,26 @@ class Team:
         require(c["mode"] in ("agent", "ultra"), "Not allowed")
         text = str(r.get("text", ""))
         action = r.get("action")
+        if tool == "inspect":
+            require(c["access"] == "auto" and set(r) == {"command"}, "Invalid inspection")
+            output = inspect_project(path, r["command"])
+            require(output is not None, "Use shell and request approval for this command")
+            self.db.put(
+                "desktop",
+                action="inspect",
+                chat_id=c["id"],
+                detail=f"{path}\n{r['command']}",
+                output=output[-4096:],
+                image="",
+            )
+            return {"output": output}
         if tool == "computer":
             return await self.pc.desktop(c, action, r.get("args", {}), a)
         if tool == "remember":
             require(self.db.settings["memory"] and text.strip(), "Memory disabled or empty")
+            if c["access"] == "auto":
+                detail = json.dumps(r, ensure_ascii=False)
+                require(await self.pc.ask(c, a, "remember", detail), "Denied")
             return self.db.put(
                 "memory", project_id=c["project_id"], kind=r.get("kind", "note"), text=text
             )
@@ -373,7 +389,7 @@ class Team:
         if action == "create":
             source = str(r["code"])
             compile(source, name, "exec")
-            if c["access"] == "restricted":
+            if c["access"] != "full":
                 require(await self.pc.ask(c, a, "library.create", name + "\n" + source), "Denied")
             folder = self.db.home / "tools"
             folder.mkdir(exist_ok=True)
@@ -384,7 +400,7 @@ class Team:
         ext = next((x for x in tools if x["name"] == name), None)
         require(action == "run" and ext, "Unknown tool")
         args = str(r.get("arguments", ""))
-        if c["access"] == "restricted":
+        if c["access"] != "full":
             require(await self.pc.ask(c, a, "library.run", ext["path"] + "\n" + args), "Denied")
         p = await asyncio.create_subprocess_exec(
             sys.executable,
@@ -430,6 +446,11 @@ class Team:
         path = path or self.db.path(c)
         self.db.put("agents", a, status="queued")
         async with self.slot(c, a, priority) as lm:
+            if mode == "agent" and c["access"] == "auto":
+                prompt = (
+                    "Use desk_inspect for pwd and directory listings. Other commands require approval.\n"
+                    + prompt
+                )
             runner = Turn(self, c, a, lm, path, mode)
             try:
                 text = await runner.run(prompt + self.context(c, a))

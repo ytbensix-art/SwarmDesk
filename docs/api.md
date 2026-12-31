@@ -20,7 +20,7 @@ Same-origin. All API JSON. Errors {"detail":"message"}. POST /api/login {key,nam
 }
 ```
 
-metrics cpu ram gpu vram in %, ram_total ram_free vram_total bytes, rates bytes/s. Agent parent_id="" for root; its agent_id for main chat, also include messages where !agent_id in main. Status queued/running/waiting/paused/blocked/done/error/idle. plan is string, progress percent. modes chat/plan/agent/ultra. model=profile id, ""=automatic/default. reasoning default/off/low/medium/high. access restricted/full.
+metrics cpu ram gpu vram in %, ram_total ram_free vram_total bytes, rates bytes/s. Agent parent_id="" for root; its agent_id for main chat, also include messages where !agent_id in main. Status queued/running/waiting/paused/blocked/done/error/idle. plan is string, progress percent. modes chat/plan/agent/ultra. model=profile id, ""=automatic/default. reasoning default/off/low/medium/high. access restricted/auto/full.
 
 ## Actions
 

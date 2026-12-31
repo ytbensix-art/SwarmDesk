@@ -80,7 +80,7 @@ export function Pick({label,options,value,onChange,inline=false,disabled=false,r
 }
 export const modes=(t:Translate):Options=>[['chat',t('Чат','Chat')],['plan',t('План','Plan')],['agent',t('Агент','Agent')],['ultra','Ultra']]
 export const reasoning=(t:Translate):Options=>[['default',t('По умолчанию','Default')],['off',t('Выкл.','Off')],['low',t('Низкий','Low')],['medium',t('Средний','Medium')],['high',t('Высокий','High')]]
-export const access=(t:Translate):Options=>[['restricted',t('Ограниченный','Restricted')],['full',t('Полный доступ','Full access')]]
+export const access=(t:Translate):Options=>[['restricted',t('Ограниченный','Restricted')],['auto',t('Авто · чтение','Auto · read only')],['full',t('Полный доступ','Full access')]]
 export const models=(t:Translate,profiles:Profile[]):Options=>[['',t('Авто','Auto')],...(profiles||[]).map(p=>[p.id,p.name] as [string,string])]
 export function safeAccess(value:string,t:Translate){
   return value!=='full'||confirm(t('Разрешить действия без подтверждения, включая команды и изменение файлов?','Allow actions without approval, including commands and file changes?'))

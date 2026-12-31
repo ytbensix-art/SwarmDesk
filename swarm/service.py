@@ -23,7 +23,7 @@ def options(r, old=None):
     o = dict(mode="chat", reasoning="default", model="", access="restricted", goal=False, criteria="")
     o = {k: r.get(k, (old or {}).get(k, v)) for k, v in o.items()}
     require(
-        o["mode"] in ["chat", "plan", "agent", "ultra"] and o["access"] in ["restricted", "full"],
+        o["mode"] in ["chat", "plan", "agent", "ultra"] and o["access"] in ["restricted", "auto", "full"],
         "Invalid mode",
     )
     require(o["reasoning"] in ["default", "off", "low", "medium", "high"], "Invalid reasoning level")

@@ -57,6 +57,14 @@ tool(
     text="string",
     kind="string",
 )
+if os.environ.get("DESK_ACCESS") == "auto":
+    tool(
+        "inspect",
+        "Prefer this for pwd or ls in the project. Allowed: pwd, ls, dir, ls src, ls docs, ls tests, ls web. Other commands require the shell tool and user approval.",
+        ["command"],
+        command="string",
+    )
+
 for line in sys.stdin:
     try:
         data = json.loads(line)
